@@ -1,0 +1,108 @@
+# - Text fields accept Markdown: *italic*, **bold**, [link](https://...)
+# - Optional fields can be deleted. Remove every item in a section and it disappears.
+# - Keep the indentation, and put text containing ": " in quotes.
+
+name: Subhajit Gorai
+intro: >-
+    I'm a undergraduate student, I love problem solving & research.
+
+links:
+    - { label: Email, href: "mailto:the.invariant.mail@gmail.com" }
+    - { label: GitHub, href: "https://github.com/dremknit" }
+    # - { label: LinkedIn, href: "https://www.linkedin.com/in/subhajitgorai/" }
+    # - { label: Portfolio, href: "https://subhajitgorai.pages.dev" }
+    # - { label: Codeforces, href: "https://codeforces.com/profile/HANDLE" }
+    # - { label: CodeChef, href: "https://codeforces.com/profile/HANDLE" }
+    # - { label: CV (PDF), href: "/resume.pdf" }
+
+# publications:
+#     - title: Computable Poetry
+#       authors: "" # e.g. "**Subhajit Gorai**, Co-author Name"
+#       venue: Manuscript in preparation
+#       detail: >-
+#           Generating metrical Bangla verse without machine learning, using formal grammars,
+#           shortest paths on a semantic graph, and prosodic constraints.
+#       links:
+#           - {
+#                 label: documentation,
+#                 href: "https://computable-poetry.vercel.app",
+#             }
+#           # - { label: paper, href: "" }
+
+experience:
+    - role: SDE Intern
+      org: Amazon
+      link:
+      detail: ""
+    - role: Ex Research
+      org: Chennai Mathematical Institute, TEXMiN (IIT Dhanbad)
+      link: https://www.cmi.ac.in
+      detail: ""
+
+projects:
+    - title: Computable Poetry
+      links:
+          - {
+                label: documentation,
+                href: "https://computable-poetry.vercel.app",
+            }
+      detail: >-
+          Can we generate meaningful poetry without any machine learning? I tried it for Bangla.
+          A poem turns out to be a kind of shortest path, on a map where the buildings are entities
+          and the regions are emotions. Dijkstra finds the path, and the rest is mostly
+          language-specific constraint satisfaction.
+    - title: OpenCanvas
+      links:
+          - { label: live, href: "https://opencanvas.institute" }
+          - {
+                label: code,
+                href: "https://github.com/Dream-World-Coder/opencanvas",
+            }
+      detail: >-
+          A place to publish and discuss half-formed academic ideas, less stiff than arXiv and more
+          focused than Reddit. It also gathers publication metadata from 50+ institutions, with a
+          discussion thread under each. The feed route serves 6,138 requests per second on a single
+          Node.js thread with caching, and about 3,000 without.
+    - title: GrepVF
+      detail: >-
+          A static security testing tool for CI/CD pipelines that finds vulnerabilities and suggests
+          fixes for some of them. It combines Shannon entropy for leaked secrets, OSV.dev
+          lookups for dependencies, regex and Semgrep rules, and a retrieval-based engine modelled on VulRAG.
+    - title: Depuzzled
+      links:
+          - {
+                label: code,
+                href: "https://github.com/Dream-World-Coder/depuzzled",
+            }
+      detail: A Klotski solver in 311 bytes of C++.
+    - title: DSA Animations
+      links:
+          - { label: live, href: "https://dsa-experiments.vercel.app" }
+          - {
+                label: code,
+                href: "https://github.com/Dream-World-Coder/DSA_Animations",
+            }
+      detail: Interactive visualisations of around 17 algorithms, including Dijkstra, Floyd–Warshall and the tortoise and hare.
+
+# Shown as one compact line each
+more_projects:
+    - title: myClassroom
+      href: https://github.com/Dream-World-Coder/myClassroom
+      detail: turns YouTube playlists into distraction-free courses
+    - title: LumiFeed
+      href: https://lumifeed.vercel.app
+      detail: an RSS reader with summaries
+    - title: EncryptEase
+      href: https://encryptease.pythonanywhere.com
+      detail: key-based hashing for text and files
+    - title: Rule110
+      href: https://github.com/Dream-World-Coder/rule110
+      detail: a visualiser for the Rule 110 cellular automaton
+
+# achievements:
+#     - Codeforces Candidate Master, peak rating 2029
+#     - CodeChef 5-star
+
+education:
+    - degree: B.Tech in Information Technology
+      school: IIEST Shibpur

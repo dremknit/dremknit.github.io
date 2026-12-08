@@ -1,0 +1,111 @@
+---
+---
+
+{%- assign cv = site.data.cv -%}
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{{ cv.name }}</title>
+        <meta name="description" content="{{ site.description }}" />
+        <link rel="canonical" href="{{ site.url }}/" />
+        <link rel="icon" href="data:," />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <header>
+            <h1>{{ cv.name }}</h1>
+            <p>{{ cv.intro }}</p>
+            <nav aria-label="Profiles">
+                {%- for l in cv.links %}<a href="{{ l.href }}">{{ l.label }}</a
+                >{% endfor -%}
+            </nav>
+        </header>
+        <main>
+            {% if cv.publications.size > 0 %}
+            <section>
+                <h2>Publications</h2>
+                {% for p in cv.publications %}
+                <article>
+                    <h3>{{ p.title }}</h3>
+                    {% if p.authors and p.authors != "" %}
+                    <div>{{ p.authors | markdownify }}</div>
+                    {% endif %} {% if p.venue %}
+                    <p><em>{{ p.venue }}</em></p>
+                    {% endif %} {{ p.detail | markdownify }} {% if p.links.size
+                    > 0 %}
+                    <p class="links">
+                        {% for l in p.links %}<a href="{{ l.href }}"
+                            >{{ l.label }}</a
+                        >{% endfor %}
+                    </p>
+                    {% endif %}
+                </article>
+                {% endfor %}
+            </section>
+            {% endif %} {% if cv.experience.size > 0 %}
+            <section>
+                <h2>Experience</h2>
+                {% for e in cv.experience %}
+                <article>
+                    <p>
+                        {{ e.role }} {% if e.link %}<a href="{{ e.link }}"
+                            >{{ e.org }}</a
+                        >{% else %}{{ e.org }}{% endif %}
+                    </p>
+                    {{ e.detail | markdownify }}
+                </article>
+                {% endfor %}
+            </section>
+            {% endif %} {% if cv.projects.size > 0 %}
+            <section>
+                <h2>Projects</h2>
+                {% for p in cv.projects %}
+                <article>
+                    <h3>{{ p.title }}</h3>
+                    {{ p.detail | markdownify }} {% if p.links.size > 0 %}
+                    <p class="links">
+                        {% for l in p.links %}<a href="{{ l.href }}"
+                            >{{ l.label }}</a
+                        >{% endfor %}
+                    </p>
+                    {% endif %}
+                </article>
+                {% endfor %} {% if cv.more_projects.size > 0 %}
+                <ul>
+                    {% for p in cv.more_projects %}
+                    <li>
+                        <a href="{{ p.href }}">{{ p.title }}</a>, {{ p.detail }}
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </section>
+            {% endif %} {% if cv.achievements.size > 0 %}
+            <section>
+                <h2>Achievements</h2>
+                <ul>
+                    {% for a in cv.achievements %}
+                    <li>
+                        {{ a | markdownify | remove: "
+                        <p>" | remove: "</p>
+                        " | strip }}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </section>
+            {% endif %} {% if cv.education.size > 0 %}
+            <section>
+                <h2>Education</h2>
+                {% for e in cv.education %}
+                <article>
+                    <h3>{{ e.degree }}</h3>
+                    <p>{{ e.school }}</p>
+                </article>
+                {% endfor %}
+            </section>
+            {% endif %}
+        </main>
+    </body>
+</html>
